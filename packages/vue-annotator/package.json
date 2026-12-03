@@ -46,7 +46,7 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "catalog:",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@unocss/cli": "^66.13.0",
     "@unocss/eslint-plugin": "catalog:",
     "@unocss/postcss": "^66.13.0",

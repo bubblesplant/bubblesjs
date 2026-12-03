@@ -16,29 +16,29 @@ overrides:
 catalog:
   '@element-plus/icons-vue': ^2.3.2
   '@flatten-js/interval-tree': ^2.0.3
-  '@types/node': ^26.6.6
+  '@types/node': ^26.6.11
   '@unocss/cli': ^66.13.0
   '@unocss/postcss': ^66.13.0
   '@unocss/preset-attributify': ^66.13.0
   '@unocss/preset-wind3': ^66.13.0
   '@vitejs/plugin-vue': ^6.0.11
-  '@vueuse/core': ^15.0.0
+  '@vueuse/core': ^15.1.0
   bumpp: ^12.3.0
   dayjs: ^1.11.23
-  element-plus: ^2.14.8
+  element-plus: ^2.14.9
   es-toolkit: ^1.53.2
   grapheme-splitter: ^1.0.4
   nanoid: ^6.0.2
   sass: ^1.108.2
-  swiper: ^14.4.0
+  swiper: ^14.5.0
   typescript: ^6.0.3
   unocss: ^66.13.0
   unplugin-vue: ^8.0.1
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vite-plus: 1.7.0
-  vitest: 5.1.0
-  '@vitest/browser-playwright': 5.1.0
-  eslint: ^10.15.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+  vitest: 5.1.1
+  '@vitest/browser-playwright': 5.1.1
+  eslint: ^10.16.0
   '@antfu/eslint-config': ^10.0.0
   eslint-plugin-format: ^2.0.1
   '@unocss/eslint-plugin': ^66.13.0
@@ -58,16 +58,16 @@ minimumReleaseAgeExclude:
   - '@vitest/ui@5.0.4'
   - '@vitest/utils@5.0.4'
   - vitest@5.0.4
-  - '@voidzero-dev/vite-plus-core@8.3.8000'
-  - '@voidzero-dev/vite-plus-darwin-arm64@1.7.0'
-  - '@voidzero-dev/vite-plus-darwin-x64@1.7.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.7.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.7.0'
-  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.7.0'
-  - '@voidzero-dev/vite-plus-linux-x64-musl@1.7.0'
-  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.7.0'
-  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.7.0'
-  - vite-plus@1.7.0
+  - '@voidzero-dev/vite-plus-core@8.3.8001'
+  - '@voidzero-dev/vite-plus-darwin-arm64@1.8.0'
+  - '@voidzero-dev/vite-plus-darwin-x64@1.8.0'
+  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.8.0'
+  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.8.0'
+  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.8.0'
+  - '@voidzero-dev/vite-plus-linux-x64-musl@1.8.0'
+  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.8.0'
+  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.8.0'
+  - vite-plus@1.8.0
   - '@oxfmt/binding-android-arm-eabi@0.79.0'
   - '@oxfmt/binding-android-arm64@0.79.0'
   - '@oxfmt/binding-darwin-arm64@0.79.0'
