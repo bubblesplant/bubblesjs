@@ -52,7 +52,7 @@
     "@unocss/postcss": "^66.13.0",
     "@unocss/preset-attributify": "^66.13.0",
     "@unocss/preset-wind3": "^66.13.0",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitejs/plugin-vue": "~6.0.11",
     "@vitest/browser-playwright": "catalog:",
     "bumpp": "^12.3.0",
     "eslint": "catalog:",
@@ -64,7 +64,7 @@
     "vite-plus": "catalog:",
     "vitest": "catalog:",
     "vitest-browser-vue": "catalog:",
-    "vue": "^3.5.46",
+    "vue": "^3.5.47",
     "vue-tsc": "catalog:"
   },
   "peerDependencies": {

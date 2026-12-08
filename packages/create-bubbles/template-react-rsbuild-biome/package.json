@@ -25,17 +25,17 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@commitlint/config-conventional": "^21.3.0",
-    "@rsbuild/core": "^2.3.5",
+    "@rsbuild/core": "^2.3.8",
     "@rsbuild/plugin-react": "^2.1.1",
-    "@rsbuild/plugin-sass": "^2.0.1",
-    "@rsbuild/plugin-svgr": "^2.0.5",
+    "@rsbuild/plugin-sass": "^2.1.0",
+    "@rsbuild/plugin-svgr": "^2.0.6",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@unocss/postcss": "^66.13.0",
     "lefthook": "^2.2.4",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "unocss": "^66.13.0",
     "unplugin-auto-import": "^21.1.0"

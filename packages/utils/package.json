@@ -34,7 +34,7 @@
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
     "@types/node": "^26.6.11",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
