@@ -1,5 +1,11 @@
 # create-bubbles
 
+## 0.1.42
+
+### Patch Changes
+
+- [`919d32f`](https://github.com/bubblesplant/bubblesjs/commit/919d32faed7edd945838bb595c77fb5750512303) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 更新脚手架模板和命令行工具的兼容依赖。Vite+ 模板升级到 1.9.0，并同步更新 Vite 核心和锁文件。移除已停用的 NestJS Rspack 模板目录。
+
 ## 0.1.41
 
 ### Patch Changes
