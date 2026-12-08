@@ -1,1 +1,0 @@
-import{et as e,n as t,pt as n,tt as r}from"./chunks/framework.DQt0PswR.js";var i=JSON.parse(`{"title":"指南","description":"","frontmatter":{},"headers":[],"relativePath":"guide/index.md","filePath":"zh/guide/index.md"}`),a={name:`guide/index.md`};function o(t,i,a,o,s,c){return n(),e(`div`,null,[...i[0]||=[r("",3)]])}var s=t(a,[[`render`,o]]);export{i as __pageData,s as default};
