@@ -1,5 +1,11 @@
 # create-bubbles
 
+## 0.1.43
+
+### Patch Changes
+
+- [`b244da1`](https://github.com/bubblesplant/bubblesjs/commit/b244da1ef3eba8ad88d1c08a8bc432b4cd821ee6) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 更新项目模板的环境变量忽略规则，仅忽略 `.env.local` 和 `.env.*.local`，以便将项目共享的 `.env` 和环境配置纳入版本管理。
+
 ## 0.1.42
 
 ### Patch Changes
