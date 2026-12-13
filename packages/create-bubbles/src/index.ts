@@ -14,6 +14,7 @@ import type { Framework } from './interface'
 
 const colorMap = {
   vue: gradient(['#42B883', '#42B883']),
+  nuxt: gradient(['#00DC82', '#00DC82']),
   react: gradient(['#087EA4', '#087EA4']),
   monorepo: gradient(['#F59E0B', '#FBBF24']),
   taro: gradient(['#0000C2', '#fff']),
@@ -132,6 +133,18 @@ const FRAMEWORKS: Framework[] = [
         name: 'vp-vue-eslint-vapor',
         display: 'vp + eslint + vapor',
         color: colorMap.vue,
+      },
+    ],
+  },
+  {
+    name: 'nuxt',
+    display: 'Nuxt',
+    color: colorMap.nuxt,
+    variants: [
+      {
+        name: 'vp-nuxt-eslint',
+        display: 'Nuxt + Vite+ + ESLint',
+        color: colorMap.nuxt,
       },
     ],
   },
@@ -299,9 +312,12 @@ const ignoredTemplateEntries = new Set([
   '.swc',
 ])
 
+const ignoredNuxtTemplateEntries = new Set(['.nuxt', '.output', '.nitro', '.data'])
+
 /** 判断模板条目是否可复制，避免读取依赖链接及临时打包产物。 */
 const isTemplateEntry = (directory: string, name: string) =>
   !ignoredTemplateEntries.has(name) &&
+  !(name === '_' && path.basename(directory) === '.vite-hooks') &&
   !/\.(?:tsbuildinfo|tgz)$/.test(name) &&
   !fs.lstatSync(path.join(directory, name)).isSymbolicLink()
 
@@ -559,7 +575,12 @@ const init = async () => {
     }
   }
 
-  const files = fs.readdirSync(templateDir).filter((file) => isTemplateEntry(templateDir, file))
+  const files = fs.readdirSync(templateDir).filter((file) => {
+    return (
+      (template !== 'vp-nuxt-eslint' || !ignoredNuxtTemplateEntries.has(file)) &&
+      isTemplateEntry(templateDir, file)
+    )
+  })
   for (const file of files) {
     if (file !== 'package.json') {
       write(file)
@@ -590,7 +611,12 @@ const init = async () => {
   if (root !== cwd) {
     doneMessage += `\n cd ${cdProjectName.includes(' ') ? `"${cdProjectName}"` : cdProjectName} `
   }
-  const projectPkgManager = template === 'pnpm-vp-monorepo' ? 'pnpm' : pkgManager
+  const projectPkgManager = ['pnpm-vp-monorepo', 'vp-nuxt-eslint'].includes(template)
+    ? 'pnpm'
+    : pkgManager
+  if (template === 'vp-nuxt-eslint' && !fs.existsSync(path.join(root, '.git'))) {
+    doneMessage += '\n  git init'
+  }
   switch (projectPkgManager) {
     case 'yarn':
       doneMessage += `\n yarn`

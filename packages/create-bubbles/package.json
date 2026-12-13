@@ -39,7 +39,12 @@
     "!template-nestjs/**/.swc/**",
     "!template-nestjs/**/*.tsbuildinfo",
     "!template-nestjs/**/*.tgz",
-    "!template-nestjs/project-name/**"
+    "!template-nestjs/project-name/**",
+    "!template-vp-nuxt-eslint/.nuxt/**",
+    "!template-vp-nuxt-eslint/.output/**",
+    "!template-vp-nuxt-eslint/.data/**",
+    "!template-vp-nuxt-eslint/.nitro/**",
+    "!template-vp-nuxt-eslint/.vite-hooks/_/**"
   ],
   "type": "module",
   "publishConfig": {
