@@ -1,23 +1,15 @@
-import antfu from '@antfu/eslint-config'
+import antfu from "@antfu/eslint-config";
+import { defineConfig, globalIgnores } from "eslint/config";
 
-export default antfu(
-  {
+// ESLint 默认扫描 JS、CJS 和 MJS 文件，需要显式忽略这些扩展名。
+export default defineConfig(globalIgnores(["**/*.{js,cjs,mjs}"]), {
+  files: ["**/*.vue"],
+  extends: await antfu({
     formatters: false,
     lessOpinionated: true,
-    stylistic: false,
+    stylistic: { quotes: "double", semi: true, braceStyle: "1tbs" },
     typescript: true,
     vue: true,
-    ignores: ['**/dist/**', '**/coverage/**', '**/.vitepress/cache/**', '**/.vitepress/dist/**'],
-  },
-  {
-    files: ['**/*.vue'],
-    rules: {
-      'vue/html-indent': 'off',
-      'vue/first-attribute-linebreak': 'off',
-      'vue/html-self-closing': 'off',
-      'vue/html-closing-bracket-newline': 'off',
-      'vue/singleline-html-element-content-newline': 'off',
-      'vue/multiline-html-element-content-newline': 'off',
-    },
-  },
-)
+    ignores: ["**/dist/**", "**/coverage/**", "**/.vitepress/cache/**", "**/.vitepress/dist/**"],
+  }),
+});

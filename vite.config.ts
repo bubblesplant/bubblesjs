@@ -11,11 +11,18 @@ export default {
     '*': 'node node_modules/vite-plus/bin/vp check --fix --no-lint --no-error-on-unmatched-pattern',
   },
   fmt: {
-    // 这些独立模板由 ESLint 格式化，避免仓库钩子覆盖其格式与字段顺序。
+    // 这些路径由模板中的 ESLint 格式化。
     ignorePatterns: [
       'packages/create-bubbles/template-vp-nuxt-eslint/**',
       'packages/create-bubbles/template-vp-vue-eslint-vapor/**',
       'packages/create-bubbles/template-vue-vp-eslint/**',
+      'packages/create-bubbles/template-pnpm-vp-monorepo/**/*.vue',
+    ],
+    overrides: [
+      {
+        files: ['packages/create-bubbles/template-pnpm-vp-monorepo/**'],
+        options: { semi: true, singleQuote: false },
+      },
     ],
     semi: false,
     singleQuote: true,

@@ -32,8 +32,8 @@
     "format": "prettier --write ."
   },
   "devDependencies": {
-    "@changesets/cli": "^3.1.0",
-    "@types/node": "^26.6.11",
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^26.6.12",
     "prettier": "^3.10.2",
     "typescript": "catalog:",
     "vite": "catalog:",

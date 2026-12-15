@@ -66,7 +66,7 @@
   },
   "devDependencies": {
     "@types/cross-spawn": "catalog:",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
