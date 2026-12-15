@@ -1,5 +1,11 @@
 # @bubblesjs/vue-ai-chart
 
+## 0.0.12
+
+### Patch Changes
+
+- [`874cb29`](https://github.com/bubblesplant/bubblesjs/commit/874cb290cd864825acbc49b7117bce9500e73f7c) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级脚手架模板的兼容依赖，将本次更新的 Vite+ 模板升级到 1.10.0，并将 Vue AI Chart 和 Vue Annotation 的 es-toolkit 依赖升级到 1.54.0。
+
 ## 0.0.11
 
 ### Patch Changes
