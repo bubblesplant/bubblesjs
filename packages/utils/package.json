@@ -1,6 +1,6 @@
 {
   "name": "@bubblesjs/utils",
-  "version": "0.0.13",
+  "version": "0.0.15",
   "private": false,
   "bugs": {
     "url": "git+https://github.com/435012357/bubblesjs/issues"
@@ -32,9 +32,9 @@
     "format": "prettier --write ."
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.0",
-    "@types/node": "^24.3.3",
-    "prettier": "^3.8.3",
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.2",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"

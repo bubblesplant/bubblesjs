@@ -32,7 +32,9 @@ const result = computed(() =>
 );
 
 const scale = computed(() => {
-  if (error.value) return { start: -40, end: 160 };
+  if (error.value) {
+    return { start: -40, end: 160 };
+  }
   const start = Math.min(Number(inputValue.value), Number(minimum.value), 0);
   const end = Math.max(Number(inputValue.value), Number(maximum.value), 100);
   const padding = Math.max((end - start) * 0.12, 10);
@@ -57,9 +59,15 @@ const ticks = computed(() =>
 );
 
 const resultHint = computed(() => {
-  if (result.value === null) return "填写有效数值后查看结果";
-  if (Number(inputValue.value) < Number(minimum.value)) return "低于下限，返回区间起点";
-  if (Number(inputValue.value) > Number(maximum.value)) return "高于上限，返回区间终点";
+  if (result.value === null) {
+    return "填写有效数值后查看结果";
+  }
+  if (Number(inputValue.value) < Number(minimum.value)) {
+    return "低于下限，返回区间起点";
+  }
+  if (Number(inputValue.value) > Number(maximum.value)) {
+    return "高于上限，返回区间终点";
+  }
   return "位于区间内，保留原值";
 });
 
@@ -78,13 +86,19 @@ function selectPreset(value: number) {
         <span class="brand-name">mono<span class="brand-dot">.</span></span>
         <span class="brand-caption">开发工作台</span>
       </a>
-      <div class="workspace-tag"><span aria-hidden="true" />Vue · pnpm workspace</div>
+      <div class="workspace-tag">
+        <span aria-hidden="true" />Vue · pnpm workspace
+      </div>
     </header>
 
     <main id="main">
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">你的下一个项目，从这里开始</p>
-        <h1 id="page-title">应用各司其职，<br />代码共同生长。</h1>
+        <p class="eyebrow">
+          你的下一个项目，从这里开始
+        </p>
+        <h1 id="page-title">
+          应用各司其职，<br>代码共同生长。
+        </h1>
         <p class="intro-copy">
           在应用中探索，在共享包中沉淀。这个工作台展示了它们如何连接，也为你的下一步留好了位置。
         </p>
@@ -94,18 +108,26 @@ function selectPreset(value: number) {
       <section class="demo-panel" aria-labelledby="demo-title">
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">共享包 · 即时演示</p>
-            <h2 id="demo-title">把数值留在区间内。</h2>
+            <p class="eyebrow">
+              共享包 · 即时演示
+            </p>
+            <h2 id="demo-title">
+              把数值留在区间内。
+            </h2>
           </div>
           <code class="package-tag">@bubblesjs/utils</code>
         </div>
-        <p class="demo-description">调整数值与上下限，看看 <code>clamp()</code> 如何处理边界。</p>
+        <p class="demo-description">
+          调整数值与上下限，看看 <code>clamp()</code> 如何处理边界。
+        </p>
 
         <div class="presets" role="group" aria-label="选择示例数值">
-          <button v-for="preset in presets" :key="preset.value" type="button" :aria-pressed="Number(inputValue) === preset.value &&
-            Number(minimum) === 0 &&
-            Number(maximum) === 100
-            " @click="selectPreset(preset.value)">
+          <button
+            v-for="preset in presets" :key="preset.value" type="button" :aria-pressed="Number(inputValue) === preset.value
+              && Number(minimum) === 0
+              && Number(maximum) === 100
+            " @click="selectPreset(preset.value)"
+          >
             {{ preset.label }}
           </button>
         </div>
@@ -113,20 +135,26 @@ function selectPreset(value: number) {
         <div class="number-fields">
           <div class="number-field input-field">
             <label for="value">输入值 <span>value</span></label>
-            <input id="value" v-model="inputValue" type="number" min="-1000" max="1000" step="any"
-              :aria-invalid="!isValidNumber(inputValue)" aria-describedby="demo-help demo-error" />
+            <input
+              id="value" v-model="inputValue" type="number" min="-1000" max="1000" step="any"
+              :aria-invalid="!isValidNumber(inputValue)" aria-describedby="demo-help demo-error"
+            >
           </div>
           <div class="number-field">
             <label for="minimum">下限 <span>min</span></label>
-            <input id="minimum" v-model="minimum" type="number" min="-1000" max="1000" step="any"
+            <input
+              id="minimum" v-model="minimum" type="number" min="-1000" max="1000" step="any"
               :aria-invalid="!isValidNumber(minimum) || Number(minimum) > Number(maximum)"
-              aria-describedby="demo-help demo-error" />
+              aria-describedby="demo-help demo-error"
+            >
           </div>
           <div class="number-field">
             <label for="maximum">上限 <span>max</span></label>
-            <input id="maximum" v-model="maximum" type="number" min="-1000" max="1000" step="any"
+            <input
+              id="maximum" v-model="maximum" type="number" min="-1000" max="1000" step="any"
               :aria-invalid="!isValidNumber(maximum) || Number(minimum) > Number(maximum)"
-              aria-describedby="demo-help demo-error" />
+              aria-describedby="demo-help demo-error"
+            >
           </div>
         </div>
         <p id="demo-help" class="field-help">
@@ -137,10 +165,12 @@ function selectPreset(value: number) {
         </p>
 
         <div class="ruler" aria-hidden="true">
-          <div v-if="!error" class="allowed-range" :style="{
-            left: position(minimum),
-            width: `${Number.parseFloat(position(maximum)) - Number.parseFloat(position(minimum))}%`,
-          }" />
+          <div
+            v-if="!error" class="allowed-range" :style="{
+              left: position(minimum),
+              width: `${Number.parseFloat(position(maximum)) - Number.parseFloat(position(minimum))}%`,
+            }"
+          />
           <div class="ruler-line" />
           <div v-for="tick in ticks" :key="tick.position" class="ruler-tick" :style="{ left: tick.position }">
             <span>{{ tick.label }}</span>
@@ -157,7 +187,7 @@ function selectPreset(value: number) {
           <div>
             <span class="result-label">返回值</span><output for="value minimum maximum">{{
               result === null ? "—" : displayNumber(result)
-              }}</output>
+            }}</output>
           </div>
           <p>{{ resultHint }}</p>
         </div>
@@ -169,7 +199,9 @@ function selectPreset(value: number) {
 
       <section id="workspace" class="workspace-section" aria-labelledby="workspace-title">
         <div class="section-heading">
-          <h2 id="workspace-title">一个仓库，清楚的分工。</h2>
+          <h2 id="workspace-title">
+            一个仓库，清楚的分工。
+          </h2>
           <p>应用消费包，配置统一管理。</p>
         </div>
         <div class="workspace-grid">
@@ -196,8 +228,12 @@ function selectPreset(value: number) {
 
       <section class="next-step" aria-labelledby="next-title">
         <div>
-          <p class="eyebrow">接下来</p>
-          <h2 id="next-title">从一个共享函数开始。</h2>
+          <p class="eyebrow">
+            接下来
+          </p>
+          <h2 id="next-title">
+            从一个共享函数开始。
+          </h2>
           <p>编辑 <code>packages/utils/src/index.ts</code>，回到这里查看变化。</p>
         </div>
         <div class="command-list">

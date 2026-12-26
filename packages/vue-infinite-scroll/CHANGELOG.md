@@ -1,5 +1,17 @@
 # @bubblesjs/vue-infinite-scroll
 
+## 0.0.10
+
+### Patch Changes
+
+- [`b3eb07d`](https://github.com/bubblesplant/bubblesjs/commit/b3eb07d2547b38b9b18dfc687a1bfdd689a80be6) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 发版测试
+
+## 0.0.9
+
+### Patch Changes
+
+- [`85d0a59`](https://github.com/bubblesplant/bubblesjs/commit/85d0a59cb4acb99642d93c0bbd8a0c89d72521c1) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级依赖
+
 ## 0.0.8
 
 ### Patch Changes

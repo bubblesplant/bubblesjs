@@ -1,5 +1,75 @@
 # create-bubbles
 
+## 0.1.45
+
+### Patch Changes
+
+- [`874cb29`](https://github.com/bubblesplant/bubblesjs/commit/874cb290cd864825acbc49b7117bce9500e73f7c) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级脚手架模板的兼容依赖，将本次更新的 Vite+ 模板升级到 1.10.0，并将 Vue AI Chart 和 Vue Annotation 的 es-toolkit 依赖升级到 1.54.0。
+
+## 0.1.44
+
+### Patch Changes
+
+- [`71ec128`](https://github.com/bubblesplant/bubblesjs/commit/71ec12876c4a9c66094144254bb2f437b879b5a5) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 新增 Nuxt 4 + Vite+ + Antfu ESLint 模板。脚手架提供 `vp-nuxt-eslint` 选项并使用 Nuxt 官方主题色，模板内置支持 SSR 的 Alova 请求工具、按需导入的 Antdv Next，以及运行 ESLint 的 Vite+ pre-commit 钩子。
+
+## 0.1.43
+
+### Patch Changes
+
+- [`b244da1`](https://github.com/bubblesplant/bubblesjs/commit/b244da1ef3eba8ad88d1c08a8bc432b4cd821ee6) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 更新项目模板的环境变量忽略规则，仅忽略 `.env.local` 和 `.env.*.local`，以便将项目共享的 `.env` 和环境配置纳入版本管理。
+
+## 0.1.42
+
+### Patch Changes
+
+- [`919d32f`](https://github.com/bubblesplant/bubblesjs/commit/919d32faed7edd945838bb595c77fb5750512303) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 更新脚手架模板和命令行工具的兼容依赖。Vite+ 模板升级到 1.9.0，并同步更新 Vite 核心和锁文件。移除已停用的 NestJS Rspack 模板目录。
+
+## 0.1.41
+
+### Patch Changes
+
+- [`2852776`](https://github.com/bubblesplant/bubblesjs/commit/2852776d41c4f373c66907535be0e34ef06f7f5b) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级脚手架、模板和 AI 图表组件的兼容依赖，同步已有 pnpm 锁文件。Vite+ 升至 1.8.0，配套 Vite 核心与 Vitest 分别使用 8.3.8001 和 5.1.1。两个 Vue 模板保留供应链策略允许的 Vite+ 1.6.0，并升级其它兼容依赖。Vapor 模板沿用 Vue 3.6 RC 通道并升级至 rc.17。
+
+## 0.1.40
+
+### Patch Changes
+
+- [`b3eb07d`](https://github.com/bubblesplant/bubblesjs/commit/b3eb07d2547b38b9b18dfc687a1bfdd689a80be6) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 发版测试
+
+## 0.1.39
+
+### Patch Changes
+
+- [`f8d932e`](https://github.com/bubblesplant/bubblesjs/commit/f8d932e3898a524df3d20134a242b6d950084632) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级脚手架、模板和 Vue 组件库的兼容依赖，包含 Vite+ 1.7.0、配套 Vite 核心 `@voidzero-dev/vite-plus-core@8.3.8000`、UnoCSS 66.13.0、Vue 3.5.46、Playwright 1.65.1、Taro 4.3.3 和 Video.js 10.6.0，并同步已有 pnpm 锁文件。Vapor 模板沿用 Vue 3.6 RC 通道，升级至 rc.16。
+  
+  两个 Vue 模板因供应链策略拒绝 Vite+ 1.7.0 新增的 `tsrs` 传递依赖，保留 Vite+ 1.6.0 和与其配套的 Oxlint 1.93，其余兼容依赖照常更新。保留 Vite+ 补丁移除状态和 Taro mini-ci 补丁；Vitest 浏览器套件与 Vite+ 内置的 5.1.0 对齐。
+
+## 0.1.38
+
+### Patch Changes
+
+- [`00cd1cb`](https://github.com/bubblesplant/bubblesjs/commit/00cd1cb2f7a926a1201c0d103250d826f2b88ee0) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级脚手架、全部模板和 Vue 组件库的兼容依赖，统一 Vite+ 与配套 Vite 核心为 1.6.0，并同步 pnpm 锁文件。Vite+ 补丁保持移除，保留 TypeScript、Taro 和 UnoCSS 的现有兼容版本系列。
+
+## 0.1.37
+
+### Patch Changes
+
+- [`40013d8`](https://github.com/bubblesplant/bubblesjs/commit/40013d873fd161ff7c65beb5e9886779482b0ad3) Thanks [@bubblesplant](https://github.com/bubblesplant)! - vue 模板eslint oxlint 冲突
+
+## 0.1.36
+
+### Patch Changes
+
+- [`ab08ddf`](https://github.com/bubblesplant/bubblesjs/commit/ab08ddf91a32aa350d02d0980936568022e0bb07) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级各项目模板的兼容依赖，将 Vite+ 与配套 Vite 核心统一至 1.5.0，同步锁文件并适配 Taro mini-ci 补丁。
+
+## 0.1.35
+
+### Patch Changes
+
+- [#73](https://github.com/bubblesplant/bubblesjs/pull/73) [`43d75b6`](https://github.com/bubblesplant/bubblesjs/commit/43d75b604dde98123909a8b31d69fe688c6651d7) Thanks [@github-actions](https://github.com/apps/github-actions)! - 升级vue模板依赖
+
+- [`85d0a59`](https://github.com/bubblesplant/bubblesjs/commit/85d0a59cb4acb99642d93c0bbd8a0c89d72521c1) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级依赖
+
 ## 0.1.34
 
 ### Patch Changes

@@ -1,5 +1,37 @@
 # @bubblesjs/vue-annotation
 
+## 0.0.10
+
+### Patch Changes
+
+- [`874cb29`](https://github.com/bubblesplant/bubblesjs/commit/874cb290cd864825acbc49b7117bce9500e73f7c) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级脚手架模板的兼容依赖，将本次更新的 Vite+ 模板升级到 1.10.0，并将 Vue AI Chart 和 Vue Annotation 的 es-toolkit 依赖升级到 1.54.0。
+
+## 0.0.9
+
+### Patch Changes
+
+- [`b3eb07d`](https://github.com/bubblesplant/bubblesjs/commit/b3eb07d2547b38b9b18dfc687a1bfdd689a80be6) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 发版测试
+
+## 0.0.8
+
+### Patch Changes
+
+- [`f8d932e`](https://github.com/bubblesplant/bubblesjs/commit/f8d932e3898a524df3d20134a242b6d950084632) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级脚手架、模板和 Vue 组件库的兼容依赖，包含 Vite+ 1.7.0、配套 Vite 核心 `@voidzero-dev/vite-plus-core@8.3.8000`、UnoCSS 66.13.0、Vue 3.5.46、Playwright 1.65.1、Taro 4.3.3 和 Video.js 10.6.0，并同步已有 pnpm 锁文件。Vapor 模板沿用 Vue 3.6 RC 通道，升级至 rc.16。
+  
+  两个 Vue 模板因供应链策略拒绝 Vite+ 1.7.0 新增的 `tsrs` 传递依赖，保留 Vite+ 1.6.0 和与其配套的 Oxlint 1.93，其余兼容依赖照常更新。保留 Vite+ 补丁移除状态和 Taro mini-ci 补丁；Vitest 浏览器套件与 Vite+ 内置的 5.1.0 对齐。
+
+## 0.0.7
+
+### Patch Changes
+
+- [`00cd1cb`](https://github.com/bubblesplant/bubblesjs/commit/00cd1cb2f7a926a1201c0d103250d826f2b88ee0) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级脚手架、全部模板和 Vue 组件库的兼容依赖，统一 Vite+ 与配套 Vite 核心为 1.6.0，并同步 pnpm 锁文件。Vite+ 补丁保持移除，保留 TypeScript、Taro 和 UnoCSS 的现有兼容版本系列。
+
+## 0.0.6
+
+### Patch Changes
+
+- [`85d0a59`](https://github.com/bubblesplant/bubblesjs/commit/85d0a59cb4acb99642d93c0bbd8a0c89d72521c1) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级依赖
+
 ## 0.0.5
 
 ### Patch Changes

@@ -7,58 +7,107 @@ catalogMode: prefer
 allowBuilds:
   '@parcel/watcher': true
 
+# 上游精确锁定旧版本；在同一主版本内应用已发布的安全修复。
+overrides:
+  'oxfmt@0.35.0>tinypool': ^2.2.0
+  'vue-element-plus-x@1.3.98>mermaid': ^11.17.2
+  'lodash-es@<4.18.1': ^4.18.1
+
 catalog:
   '@element-plus/icons-vue': ^2.3.2
   '@flatten-js/interval-tree': ^2.0.3
-  '@types/node': ^26.6.5
-  '@unocss/cli': ^66.11.0
-  '@unocss/postcss': ^66.11.0
-  '@unocss/preset-attributify': ^66.11.0
-  '@unocss/preset-wind3': ^66.11.0
-  '@vitejs/plugin-vue': ^6.0.10
-  '@vueuse/core': ^15.0.0
+  '@types/node': ^26.6.12
+  '@unocss/cli': ^66.14.0
+  '@unocss/postcss': ^66.14.0
+  '@unocss/preset-attributify': ^66.14.0
+  '@unocss/preset-wind3': ^66.14.0
+  '@vitejs/plugin-vue': ~6.0.11
+  '@vueuse/core': ^15.1.0
   bumpp: ^12.3.0
-  dayjs: ^1.11.19
-  element-plus: ^2.13.0
-  es-toolkit: ^1.52.0
+  dayjs: ^1.11.23
+  element-plus: ^2.14.9
+  es-toolkit: ^1.54.0
   grapheme-splitter: ^1.0.4
-  nanoid: ^5.1.6
-  sass: ^1.105.1
-  swiper: ^12.0.3
+  nanoid: ^6.0.2
+  sass: ^1.109.0
+  swiper: ^14.5.0
   typescript: ^6.0.3
-  unocss: ^66.11.0
-  unplugin-vue: ^8.0.0
-  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
-  vite-plus: 1.4.0
-  vitest: ^5.0.5
-  '@vitest/browser-playwright': ^5.0.5
-  eslint: ^10.12.0
-  '@antfu/eslint-config': ^9.5.1
+  unocss: ^66.14.0
+  unplugin-vue: ^8.0.1
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vite-plus: 1.10.0
+  vitest: 5.1.2
+  '@vitest/browser-playwright': 5.1.2
+  eslint: ^10.17.0
+  '@antfu/eslint-config': ^10.0.0
   eslint-plugin-format: ^2.0.1
-  '@unocss/eslint-plugin': ^66.11.0
-  playwright: ^1.64.0
+  '@unocss/eslint-plugin': ^66.14.0
+  playwright: ^1.66.0
   vitest-browser-vue: ^3.1.0
-  vue: ^3.5.43
+  vue: ^3.5.47
   vue-element-plus-x: ^1.3.98
-  vue-tsc: ^3.3.13
+  vue-tsc: ^3.4.1
   '@types/cross-spawn': ^6.0.6
 
 minimumReleaseAgeExclude:
-  - '@vitest/browser-playwright@5.0.4'
-  - '@vitest/browser@5.0.4'
-  - '@vitest/mocker@5.0.4'
-  - '@vitest/pretty-format@5.0.4'
-  - '@vitest/spy@5.0.4'
-  - '@vitest/ui@5.0.4'
-  - '@vitest/utils@5.0.4'
-  - vitest@5.0.4
-  - '@voidzero-dev/vite-plus-core@1.4.0'
-  - '@voidzero-dev/vite-plus-darwin-arm64@1.4.0'
-  - '@voidzero-dev/vite-plus-darwin-x64@1.4.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.4.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.4.0'
-  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.4.0'
-  - '@voidzero-dev/vite-plus-linux-x64-musl@1.4.0'
-  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.4.0'
-  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.4.0'
-  - vite-plus@1.4.0
+  - '@vitest/browser-playwright@5.1.2'
+  - '@vitest/browser@5.1.2'
+  - '@vitest/mocker@5.1.2'
+  - '@vitest/pretty-format@5.1.2'
+  - '@vitest/spy@5.1.2'
+  - '@vitest/ui@5.1.2'
+  - '@vitest/utils@5.1.2'
+  - vitest@5.1.2
+  - '@voidzero-dev/vite-plus-core@8.4.2000'
+  - '@voidzero-dev/vite-plus-darwin-arm64@1.10.0'
+  - '@voidzero-dev/vite-plus-darwin-x64@1.10.0'
+  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.10.0'
+  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.10.0'
+  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.10.0'
+  - '@voidzero-dev/vite-plus-linux-x64-musl@1.10.0'
+  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.10.0'
+  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.10.0'
+  - vite-plus@1.10.0
+  - '@oxfmt/binding-android-arm-eabi@0.82.0'
+  - '@oxfmt/binding-android-arm64@0.82.0'
+  - '@oxfmt/binding-darwin-arm64@0.82.0'
+  - '@oxfmt/binding-darwin-x64@0.82.0'
+  - '@oxfmt/binding-freebsd-x64@0.82.0'
+  - '@oxfmt/binding-linux-arm-gnueabihf@0.82.0'
+  - '@oxfmt/binding-linux-arm-musleabihf@0.82.0'
+  - '@oxfmt/binding-linux-arm64-gnu@0.82.0'
+  - '@oxfmt/binding-linux-arm64-musl@0.82.0'
+  - '@oxfmt/binding-linux-ppc64-gnu@0.82.0'
+  - '@oxfmt/binding-linux-riscv64-gnu@0.82.0'
+  - '@oxfmt/binding-linux-riscv64-musl@0.82.0'
+  - '@oxfmt/binding-linux-s390x-gnu@0.82.0'
+  - '@oxfmt/binding-linux-x64-gnu@0.82.0'
+  - '@oxfmt/binding-linux-x64-musl@0.82.0'
+  - '@oxfmt/binding-openharmony-arm64@0.82.0'
+  - '@oxfmt/binding-win32-arm64-msvc@0.82.0'
+  - '@oxfmt/binding-win32-ia32-msvc@0.82.0'
+  - '@oxfmt/binding-win32-x64-msvc@0.82.0'
+  - '@oxlint/binding-android-arm-eabi@1.97.0'
+  - '@oxlint/binding-android-arm64@1.97.0'
+  - '@oxlint/binding-darwin-arm64@1.97.0'
+  - '@oxlint/binding-darwin-x64@1.97.0'
+  - '@oxlint/binding-freebsd-x64@1.97.0'
+  - '@oxlint/binding-linux-arm-gnueabihf@1.97.0'
+  - '@oxlint/binding-linux-arm-musleabihf@1.97.0'
+  - '@oxlint/binding-linux-arm64-gnu@1.97.0'
+  - '@oxlint/binding-linux-arm64-musl@1.97.0'
+  - '@oxlint/binding-linux-ppc64-gnu@1.97.0'
+  - '@oxlint/binding-linux-riscv64-gnu@1.97.0'
+  - '@oxlint/binding-linux-riscv64-musl@1.97.0'
+  - '@oxlint/binding-linux-s390x-gnu@1.97.0'
+  - '@oxlint/binding-linux-x64-gnu@1.97.0'
+  - '@oxlint/binding-linux-x64-musl@1.97.0'
+  - '@oxlint/binding-openharmony-arm64@1.97.0'
+  - '@oxlint/binding-win32-arm64-msvc@1.97.0'
+  - '@oxlint/binding-win32-ia32-msvc@1.97.0'
+  - '@oxlint/binding-win32-x64-msvc@1.97.0'
+  - '@oxlint/plugins@1.97.0'
+  - oxfmt@0.82.0
+  - oxlint@1.97.0
+  - sass@1.108.2
+  - prettier@3.10.1

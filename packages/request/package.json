@@ -1,6 +1,6 @@
 {
   "name": "@bubblesjs/request",
-  "version": "0.0.11",
+  "version": "0.0.13",
   "private": false,
   "bugs": {
     "url": "git+https://github.com/435012357/bubblesjs/issues"
@@ -36,6 +36,7 @@
     "@bubblesjs/utils": "workspace:^"
   },
   "devDependencies": {
+    "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:"

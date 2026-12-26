@@ -3,7 +3,7 @@ import { defineConfig } from "vite-plus";
 export default defineConfig({
   staged: {
     "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc,yaml,yml,md,css,scss}": "vp check --fix",
-    "*.vue": ["vp fmt --write", "eslint --fix --max-warnings=0"],
+    "*.vue": "eslint --fix --max-warnings=0",
   },
   fmt: {
     ignorePatterns: [
@@ -11,6 +11,7 @@ export default defineConfig({
       "**/coverage/**",
       "**/.vitepress/cache/**",
       "**/.vitepress/dist/**",
+      "**/*.vue",
     ],
   },
   lint: {
@@ -30,7 +31,7 @@ export default defineConfig({
     cache: { scripts: false, tasks: true },
     tasks: {
       quality: {
-        command: ["pnpm format:check", "pnpm lint", "pnpm typecheck", "pnpm test"],
+        command: ["pnpm format:check", "pnpm lint:ox", "pnpm typecheck", "pnpm test"],
         cache: false,
       },
     },

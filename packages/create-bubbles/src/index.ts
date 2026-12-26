@@ -16,7 +16,6 @@ const colorMap = {
   vue: gradient(['#42B883', '#42B883']),
   nuxt: gradient(['#00DC82', '#00DC82']),
   react: gradient(['#087EA4', '#087EA4']),
-  nestjs: gradient(['#E0234E', '#E0234E']),
   monorepo: gradient(['#F59E0B', '#FBBF24']),
   taro: gradient(['#0000C2', '#fff']),
   nextjs: gradient(['#000', '#fff']),
@@ -168,23 +167,6 @@ const FRAMEWORKS: Framework[] = [
         name: 'vp-react-shadcn',
         display: 'vp-react-shadcn',
         color: colorMap.react,
-      },
-      {
-        name: 'vp-monorepo-react-nestjs',
-        display: 'vp-monorepo-react-nestjs',
-        color: colorMap.react,
-      },
-    ],
-  },
-  {
-    name: 'nestjs',
-    display: 'NestJS',
-    color: colorMap.nestjs,
-    variants: [
-      {
-        name: 'nestjs',
-        display: 'NestJS + Fastify',
-        color: colorMap.nestjs,
       },
     ],
   },
@@ -629,7 +611,7 @@ const init = async () => {
   if (root !== cwd) {
     doneMessage += `\n cd ${cdProjectName.includes(' ') ? `"${cdProjectName}"` : cdProjectName} `
   }
-  const projectPkgManager = ['pnpm-vp-monorepo', 'nestjs', 'vp-nuxt-eslint'].includes(template)
+  const projectPkgManager = ['pnpm-vp-monorepo', 'vp-nuxt-eslint'].includes(template)
     ? 'pnpm'
     : pkgManager
   if (template === 'vp-nuxt-eslint' && !fs.existsSync(path.join(root, '.git'))) {
@@ -642,13 +624,6 @@ const init = async () => {
       break
     default:
       doneMessage += gradient(['pink', 'white'])(`\n  ${projectPkgManager} install`)
-      if (template === 'nestjs') {
-        doneMessage +=
-          '\n  # Copy .env.example to .env and set SESSION_TOKEN_PEPPER (32+ characters)'
-        doneMessage += '\n  # Setup details: .spaces/01.模板使用/NestJS模板/运行说明.md'
-        doneMessage += '\n  docker compose up -d'
-        doneMessage += '\n  pnpm run db:migrate'
-      }
       doneMessage += gradient(['pink', 'white'])(`\n  ${projectPkgManager} run dev`)
       break
   }

@@ -49,7 +49,7 @@ tsconfig/              共享严格 TypeScript 配置（base / node / vue）
 | `pnpm test`                                               | 执行共享包单元测试，不进入 watch 模式          |
 | `pnpm typecheck`                                          | 根配置、共享包、Vue 应用及文档的类型检查       |
 | `pnpm lint`                                               | Oxlint 检查 TS/JS，ESLint 检查 Vue SFC         |
-| `pnpm format` / `pnpm format:check`                       | 格式化 / 检查格式                              |
+| `pnpm format` / `pnpm format:check`                       | Vue 由 ESLint 格式化或检查，其余文件使用 Oxfmt |
 | `pnpm check`                                              | 格式、lint、类型和单元测试                     |
 | `pnpm verify:packages`                                    | 本地构建并验证 ESM/CJS、消费类型与打包文件清单 |
 | `pnpm ready` / `pnpm run ci`                              | 完整检查、全量构建和本地产物验证               |
@@ -59,6 +59,8 @@ tsconfig/              共享严格 TypeScript 配置（base / node / vue）
 | `pnpm hooks:install`                                      | 初始化 Git 后手动安装提交检查 hooks            |
 
 Vite+ 统一提供 dev/build/pack/test/lint/fmt/run。任务缓存由 Vite+ 管理；构建产物验证和聚合质量检查每次实际执行。`pnpm verify:packages` 只检查本地产物，不执行 npm 发布。
+
+用 VS Code 打开项目根目录并安装 Oxc 和 ESLint 扩展，保存 `.vue` 时会使用 ESLint 格式化模板和脚本。
 
 pnpm 12 的 `pnpm ci` 是清理后安装依赖的内置命令。执行本项目的完整验证请使用 `pnpm ready` 或 `pnpm run ci`。
 
@@ -88,6 +90,6 @@ pnpm 12 的 `pnpm ci` 是清理后安装依赖的内置命令。执行本项目�
 
 推送 `main` 或创建 PR 时，CI 在 Linux 和 Windows 上执行 `pnpm ready`，使用与本地一致的 Node 和 pnpm 版本。
 
-将来新增公开包后，Release 工作流需先设置仓库变量 `RELEASE_ENABLED=true`，再从 `main` 手动运行。无 `NPM_TOKEN` 时只创建版本 PR，有 token 时支持 npm 发布。仓库需允许 GitHub Actions 创建 PR。首次使用之前完成包名、许可证、仓库元信息和 npm 权限的配置。
+将来新增公开包后，从 `main` 手动运行 Release 工作流。无 `NPM_TOKEN` 时只创建版本 PR，有 token 时支持 npm 发布。仓库需允许 GitHub Actions 创建 PR。首次使用之前完成包名、许可证、仓库元信息和 npm 权限的配置。
 
 文档工作流手动运行。将 GitHub Pages 的构建来源设为 **GitHub Actions**，工作流会根据仓库名设置 `DOCS_BASE`。本地默认为 `/`，也可指定部署子路径（例如 PowerShell：`$env:DOCS_BASE = '/my-project/'`，然后 `pnpm docs:build`）。
