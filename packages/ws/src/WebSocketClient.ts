@@ -1,178 +1,195 @@
-import type { MessageType } from './types'
+import type { MessageType, socketStateType, WebSocketClientOptions } from './types'
 import { EventDispatcher } from './dispatcher'
+import { SocketStateEnum } from './types'
 
-export type socketStateType = 0 | 1 | 2 | 3 | undefined
+const STABLE_CONNECTION_TIME = 10_000
 
-export type websocketContentType = 'connect' | 'ping' | 'pong' | 'message' | 'close'
-
-export type websocketContent = {
-  type: websocketContentType
-  content: Object
-}
-
-export class WebSocketClient extends EventDispatcher {
-  // #socket链接
-  private url = ''
-  // #socket实例
+export class WebSocketClient<Outgoing extends MessageType = MessageType> extends EventDispatcher {
+  private readonly options: Required<WebSocketClientOptions>
   private socket?: WebSocket
-
-  // #重连次数
+  private params = ''
+  private connecting?: Promise<SocketStateEnum.OPEN>
+  private finishConnect?: (error?: Error) => void
+  private reconnectTimer?: ReturnType<typeof setTimeout>
   private reconnectAttempts = 0
-  // #最大重连数
-  private maxReconnectAttempts = 5
-
-  // #重连间隔
-  private reconnectInterval = 10000 // 10 seconds
-
-  // #发送心跳数据间隔
-  private heartbeatInterval = 1000 * 30
-
-  // 彻底终止ws
-  private stopWs = false
-
   private heartbeatTimer?: ReturnType<typeof setInterval>
 
-  constructor(url: string) {
+  constructor(
+    private readonly url: string,
+    options: WebSocketClientOptions = {},
+  ) {
     super()
-    this.url = url
-  }
-
-  onopen(callBack: Function) {
-    this.addEventListener('open', callBack)
-  }
-
-  onmessage(callBack: Function) {
-    this.addEventListener('message', callBack)
-
-    return () => {
-      this.removeEventListener('message')
+    this.options = {
+      connectTimeout: options.connectTimeout ?? 10_000,
+      reconnectInterval: options.reconnectInterval ?? 10_000,
+      maxReconnectAttempts: options.maxReconnectAttempts ?? 5,
+      heartbeatInterval: options.heartbeatInterval ?? 30_000,
     }
   }
 
-  onclose(callBack: Function) {
-    this.addEventListener('close', callBack)
-  }
-  onerror(callBack: Function) {
-    this.addEventListener('error', callBack)
+  get readyState(): socketStateType {
+    return this.socket?.readyState
   }
 
-  // !初始化连接
-  public async connect(params = ''): Promise<socketStateType> {
-    if (this.reconnectAttempts === 0) {
-      this.log('websocket', `初始话连接中...${this.url}`)
-    }
-    if (this.socket && this.socket.readyState === WebSocket.OPEN) {
-      return WebSocket.OPEN as socketStateType
-    }
-    const url = this.url.includes('?') ? `${this.url}&${params}` : `${this.url}?${params}`
-
-    const asyncConnect = () => {
-      return new Promise((resolve) => {
-        const ws = new WebSocket(url)
-
-        ws.onopen = (event) => {
-          this.stopWs = false
-          // 重置重连尝试成功连接
-          this.reconnectAttempts = 0
-          // 在连接成功时停止当前的心跳检测并重新启动
-          this.startHeartbeat()
-          this.log('WebSocket', `连接成功,等待服务端数据推送[onopen]...     ${this.url}`)
-          this.dispatchEvent('open', event)
-          resolve(ws)
-        }
-      })
-    }
-    this.socket = (await asyncConnect()) as WebSocket
-
-    this.socket.onmessage = (event) => {
-      this.dispatchEvent('message', event)
-      this.startHeartbeat()
-    }
-
-    this.socket.onclose = (event) => {
-      if (this.reconnectAttempts === 0) {
-        this.log('WebSocket', `连接断开[onclose]...    ${this.url}`)
-      }
-      if (!this.stopWs) {
-        this.reconnect()
-      }
-      this.dispatchEvent('close', event)
-    }
-
-    this.socket.onerror = (event) => {
-      if (this.reconnectAttempts === 0) {
-        this.log('WebSocket', `连接异常[onerror]...    ${this.url}`)
-      }
-      this.closeHeartbeat()
-      this.dispatchEvent('error', event)
-    }
-    return this.socket.readyState as socketStateType
+  onopen(callback: (event: Event) => void) {
+    return this.addEventListener('open', callback)
   }
 
-  public send(message: MessageType): void {
-    message.uuid = Number.parseInt(`${Math.random() * 10 ** 10}`)
-    if (this.socket && this.socket.readyState === WebSocket.OPEN) {
-      this.socket.send(JSON.stringify(message))
-    } else {
-      this.log('[WebSocket] 未连接', message.type)
-    }
+  onmessage(callback: (event: MessageEvent) => void) {
+    return this.addEventListener('message', callback)
   }
 
-  private reconnect(): void {
-    if (this.reconnectAttempts < this.maxReconnectAttempts) {
-      this.reconnectAttempts++
-      this.log(
-        'WebSocket',
-        `尝试重连... (${this.reconnectAttempts}/${this.maxReconnectAttempts})       ${this.url}`,
-      )
-      setTimeout(() => {
-        this.connect()
-      }, this.reconnectInterval)
-    } else {
-      this.closeHeartbeat()
-      this.log('WebSocket', `最大重连失败，终止重连: ${this.url}`)
+  onclose(callback: (event: CloseEvent) => void) {
+    return this.addEventListener('close', callback)
+  }
+
+  onerror(callback: (event: Event) => void) {
+    return this.addEventListener('error', callback)
+  }
+
+  public connect(params = this.params): Promise<SocketStateEnum.OPEN> {
+    if (this.socket && params !== this.params) {
+      return Promise.reject(new Error('连接参数已变化，请先调用 close()'))
     }
+    if (this.connecting) return this.connecting
+    if (this.readyState === SocketStateEnum.OPEN) {
+      return Promise.resolve(SocketStateEnum.OPEN)
+    }
+    if (this.socket) return Promise.reject(new Error('WebSocket 正在关闭，请等待 onclose'))
+
+    this.cancelReconnect()
+    this.reconnectAttempts = 0
+    this.params = params
+    return this.openSocket()
+  }
+
+  public send(message: Outgoing): boolean {
+    const socket = this.socket
+    if (socket?.readyState !== SocketStateEnum.OPEN) return false
+
+    const uuid = message.uuid ?? Math.floor(Math.random() * 10 ** 10)
+    socket.send(JSON.stringify({ ...message, uuid }))
+    return true
   }
 
   public close(): socketStateType {
-    const connectState = this.socket?.readyState
-    if (this.socket) {
-      this.stopWs = true
-      this.socket.close()
-      this.socket = undefined
-      this.removeEventListener('open')
-      this.removeEventListener('message')
-      this.removeEventListener('close')
-      this.removeEventListener('error')
-    }
-    this.closeHeartbeat()
-    return connectState as socketStateType
+    const socket = this.socket
+    const state = this.readyState
+    this.socket = undefined
+    this.params = ''
+    this.finishConnect?.(new Error('WebSocket 连接已取消'))
+    this.cancelReconnect()
+    this.stopHeartbeat()
+    socket?.close()
+    return state
   }
 
-  private startHeartbeat(): void {
-    if (this.stopWs) return
-    if (this.heartbeatTimer) {
-      this.closeHeartbeat()
+  public dispose(): void {
+    this.close()
+    this.clearEventListeners()
+  }
+
+  private openSocket(): Promise<SocketStateEnum.OPEN> {
+    const separator = this.url.includes('?') ? '&' : '?'
+    const url = this.params ? `${this.url}${separator}${this.params}` : this.url
+
+    let socket: WebSocket
+    try {
+      socket = new WebSocket(url)
+    } catch (error) {
+      return Promise.reject(error)
     }
 
-    const sendHeartBeat = () => {
-      if (this.socket) {
-        const pingContent: websocketContent = {
-          type: 'ping',
-          content: {},
-        }
-        this.socket.send(JSON.stringify(pingContent))
-        this.log('websocket', '发送心跳包')
-      } else {
-        console.error('[WebSocket] 未连接')
+    this.socket = socket
+    const connecting = new Promise<SocketStateEnum.OPEN>((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        this.socket = undefined
+        this.finishConnect?.(new Error('WebSocket 连接超时'))
+        socket.close()
+        this.scheduleReconnect()
+        this.dispatchEvent('error', new Event('error'))
+      }, this.options.connectTimeout)
+
+      this.finishConnect = (error) => {
+        clearTimeout(timeout)
+        this.connecting = undefined
+        this.finishConnect = undefined
+        if (error) reject(error)
+        else resolve(SocketStateEnum.OPEN)
       }
-    }
-    this.heartbeatTimer = setInterval(() => {
-      sendHeartBeat()
-    }, this.heartbeatInterval)
+    })
+    this.connecting = connecting
+    this.bindSocket(socket)
+    return connecting
   }
 
-  private closeHeartbeat(): void {
+  private bindSocket(socket: WebSocket): void {
+    let openedAt: number | undefined
+
+    socket.onopen = (event) => {
+      if (this.socket !== socket) return
+      openedAt = Date.now()
+      this.finishConnect?.()
+      this.resetHeartbeat(socket)
+      this.log('WebSocket', '连接成功')
+      this.dispatchEvent('open', event)
+    }
+
+    socket.onmessage = (event) => {
+      if (this.socket !== socket) return
+      this.resetHeartbeat(socket)
+      this.dispatchEvent('message', event)
+    }
+
+    socket.onerror = (event) => {
+      if (this.socket === socket) this.dispatchEvent('error', event)
+    }
+
+    socket.onclose = (event) => {
+      if (this.socket !== socket) return
+      this.socket = undefined
+      this.finishConnect?.(new Error(`WebSocket 连接已关闭（${event.code}）`))
+      this.stopHeartbeat()
+      if (openedAt !== undefined && Date.now() - openedAt >= STABLE_CONNECTION_TIME) {
+        this.reconnectAttempts = 0
+      }
+      if (event.code !== 1000 && event.code !== 1008) this.scheduleReconnect()
+      this.dispatchEvent('close', event)
+    }
+  }
+
+  private scheduleReconnect(): void {
+    const { maxReconnectAttempts, reconnectInterval } = this.options
+    if (this.reconnectAttempts >= maxReconnectAttempts) {
+      this.log('WebSocket', '已达到最大重连次数')
+      return
+    }
+
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = undefined
+      this.reconnectAttempts++
+      this.log('WebSocket', `尝试重连 (${this.reconnectAttempts}/${maxReconnectAttempts})`)
+      void this.openSocket().catch(() => this.log('WebSocket', '重连未成功'))
+    }, reconnectInterval)
+  }
+
+  private cancelReconnect(): void {
+    clearTimeout(this.reconnectTimer)
+    this.reconnectTimer = undefined
+  }
+
+  private resetHeartbeat(socket: WebSocket): void {
+    this.stopHeartbeat()
+    const { heartbeatInterval } = this.options
+    if (!heartbeatInterval) return
+    this.heartbeatTimer = setInterval(() => {
+      if (socket.readyState === SocketStateEnum.OPEN) {
+        socket.send(JSON.stringify({ type: 'ping', content: {} }))
+      }
+    }, heartbeatInterval)
+  }
+
+  private stopHeartbeat(): void {
     clearInterval(this.heartbeatTimer)
     this.heartbeatTimer = undefined
   }

@@ -6,6 +6,7 @@ const repository = 'https://github.com/435012357/bubblesjs'
 const packages = [
   ['@bubblesjs/request', 'request'],
   ['@bubblesjs/utils', 'utils'],
+  ['@bubblesjs/ws', 'ws'],
   ['@bubblesjs/vue-ai-chart', 'vue-ai-chart'],
   ['@bubblesjs/vue-annotation', 'vue-annotator'],
   ['@bubblesjs/vue-infinite-scroll', 'vue-infinite-scroll'],
@@ -39,12 +40,13 @@ function navigation(english = false): DefaultTheme.NavItem[] {
       link: `${prefix}templates/`,
       activeMatch: '/templates/',
     },
+    { text: 'Playground', link: `${prefix}playground/`, activeMatch: '/playground/' },
   ]
 }
 
 function sidebar(english = false): DefaultTheme.Sidebar {
   const prefix = english ? '/en/' : '/'
-  const sections = ['guide', 'packages', 'templates']
+  const sections = ['guide', 'packages', 'templates', 'playground']
 
   // Keep section configurations identical so navigation preserves sidebar state.
   return Object.fromEntries(
@@ -77,6 +79,12 @@ function sidebar(english = false): DefaultTheme.Sidebar {
               text: name === 'vue-vite-eslint' ? 'vue-vp-eslint' : name,
               link: `${prefix}templates/${name}`,
             })),
+          ],
+        },
+        {
+          text: 'Playground',
+          items: [
+            { text: english ? 'WebSocket lab' : 'WebSocket 实验台', link: `${prefix}playground/` },
           ],
         },
       ]

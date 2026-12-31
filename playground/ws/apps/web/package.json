@@ -1,0 +1,21 @@
+{
+  "name": "@bubblesjs/ws-playground-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@bubblesjs/ws": "workspace:*",
+    "vue": "3.6.0-rc.21"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

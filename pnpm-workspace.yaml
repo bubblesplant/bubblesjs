@@ -1,6 +1,8 @@
 packages:
   - 'packages/*'
   - docs
+  - playground/ws
+  - 'playground/ws/apps/*'
 
 catalogMode: prefer
 
@@ -111,3 +113,4 @@ minimumReleaseAgeExclude:
   - oxlint@1.97.0
   - sass@1.108.2
   - prettier@3.10.1
+  - hono@5.0.7

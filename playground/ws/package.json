@@ -1,0 +1,9 @@
+{
+  "name": "@bubblesjs/ws-playground",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @bubblesjs/ws run build && pnpm --parallel --filter @bubblesjs/ws-playground-web --filter @bubblesjs/ws-playground-server run dev",
+    "build:demo": "pnpm --filter @bubblesjs/ws-playground-web... run build",
+    "start": "pnpm --filter @bubblesjs/ws-playground-server start"
+  }
+}
