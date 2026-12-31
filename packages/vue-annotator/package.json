@@ -39,7 +39,7 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@flatten-js/interval-tree": "^2.0.3",
+    "@flatten-js/interval-tree": "^2.1.1",
     "es-toolkit": "^1.54.0",
     "grapheme-splitter": "^1.0.4",
     "nanoid": "^6.0.2"
@@ -47,24 +47,24 @@
   "devDependencies": {
     "@antfu/eslint-config": "catalog:",
     "@types/node": "^26.6.12",
-    "@unocss/cli": "^66.14.0",
+    "@unocss/cli": "^66.15.0",
     "@unocss/eslint-plugin": "catalog:",
-    "@unocss/postcss": "^66.14.0",
-    "@unocss/preset-attributify": "^66.14.0",
-    "@unocss/preset-wind3": "^66.14.0",
-    "@vitejs/plugin-vue": "~6.0.11",
+    "@unocss/postcss": "^66.15.0",
+    "@unocss/preset-attributify": "^66.15.0",
+    "@unocss/preset-wind3": "^66.15.0",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/browser-playwright": "catalog:",
     "bumpp": "^12.3.0",
     "eslint": "catalog:",
     "eslint-plugin-format": "catalog:",
     "playwright": "catalog:",
     "typescript": "catalog:",
-    "unocss": "^66.14.0",
+    "unocss": "^66.15.0",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
     "vitest-browser-vue": "catalog:",
-    "vue": "^3.5.47",
+    "vue": "^3.5.48",
     "vue-tsc": "catalog:"
   },
   "peerDependencies": {

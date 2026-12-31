@@ -4,15 +4,16 @@ Taro template for Vue 3 mini-program and H5 projects.
 
 ## Stack
 
-- Taro 4.2 and Vue 3.5.
+- Taro 4.3 and Vue 3.5.
 - NutUI Taro and NutUI auto import resolver.
 - Alova with `@alova/adapter-taro`.
-- Pinia 3 and persisted state.
+- Pinia 4 with state persisted through Taro Storage.
+- Named imports from `es-toolkit` for JavaScript utilities, such as `isPlainObject` in the request layer.
 - TypeScript 6, ESLint, Sass, Webpack 5, UnoCSS 0.58, and `unocss-preset-weapp`.
 
 ## Create and Run
 
-See [Quick Start](/en/guide/start/quick-start) for environment requirements.
+Use Node.js 24 LTS and pnpm for this template so the mini-program build permissions and patches are applied. See [Quick Start](/en/guide/start/quick-start) for general setup.
 
 ```bash
 pnpm create bubbles@latest my-app --template taro-vue-eslint

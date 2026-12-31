@@ -1,3 +1,5 @@
+import { isPlainObject } from 'es-toolkit'
+
 export function deepMergeObject<T = any>(source: T, target: Partial<T>): T {
   const merge = (src: any, tgt: any): any => {
     if (!isPlainObject(src) || !isPlainObject(tgt)) return tgt === undefined ? src : tgt
@@ -12,10 +14,6 @@ export function deepMergeObject<T = any>(source: T, target: Partial<T>): T {
   }
 
   return merge(source, target)
-}
-
-export function isPlainObject(data: unknown): data is Record<string, any> {
-  return Object.prototype.toString.call(data) === '[object Object]'
 }
 
 export function isReadableStream(data: unknown): boolean {

@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@alova/adapter-taro": "^2.0.17",
-    "@babel/runtime": "^7.29.19",
+    "@babel/runtime": "^7.29.20",
     "@nutui/icons-react-taro": "3.2.0-beta.1",
     "@nutui/nutui-react-taro": "3.2.0-beta.1",
     "@tarojs/components": "4.3.3",
@@ -49,10 +49,10 @@
     "dayjs": "^1.11.23",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "zustand": "^5.1.0"
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.19",
+    "@babel/core": "^7.29.21",
     "@babel/plugin-transform-class-properties": "7.29.17",
     "@babel/preset-react": "^7.29.17",
     "@commitlint/cli": "^21.3.0",
@@ -77,16 +77,16 @@
     "@tarojs/webpack5-runner": "4.3.3",
     "@types/minimatch": "^6.0.0",
     "@types/node": "^26.6.12",
-    "@types/react": "^18.3.32",
+    "@types/react": "^18.3.33",
     "@types/webpack-env": "^1.18.8",
     "autoprefixer": "^10.7.1",
     "babel-plugin-import": "^1.13.8",
     "babel-preset-taro": "4.3.3",
-    "lefthook": "2.3.2",
-    "lint-staged": "^17.7.0",
+    "lefthook": "2.3.3",
+    "lint-staged": "^17.7.1",
     "miniprogram-ci": "^2.1.31",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "postcss": "^8.5.35",
     "react-refresh": "^0.14.2",
     "sass": "^1.109.0",
@@ -96,7 +96,7 @@
     "tsconfig-paths-webpack-plugin": "^4.2.0",
     "typescript": "^6.0.3",
     "unplugin-vue-components": "^32.1.0",
-    "weapp-tailwindcss": "^5.8.0",
+    "weapp-tailwindcss": "^5.8.3",
     "webpack": "5.91.0"
   },
   "browserslist": {

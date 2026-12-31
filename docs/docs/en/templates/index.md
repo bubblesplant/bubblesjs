@@ -12,7 +12,7 @@ Choose a framework and then a template when creating a project with `create-bubb
 | [vp-react](/en/templates/vp-react)                                 | React 19, Vite+, Ant Design, React Router, Tailwind CSS, and Alova.                                                            |
 | [vp-react-shadcn](/en/templates/vp-react-shadcn)                   | React 19, Vite+, shadcn, Radix UI, Tailwind CSS, Sonner, and Zustand.                                                          |
 | [vp-monorepo-react-nestjs](/en/templates/vp-monorepo-react-nestjs) | React and Vue frontends, a NestJS / Fastify backend, PostgreSQL, Redis, BullMQ, MinIO, shared code, and localization packages. |
-| [taro-vue-eslint](/en/templates/taro-vue-eslint)                   | Taro 4.2, Vue 3.5, NutUI, UnoCSS, and Alova for mini-programs and H5.                                                          |
+| [taro-vue-eslint](/en/templates/taro-vue-eslint)                   | Taro 4.3, Vue 3.5, NutUI, UnoCSS, and Alova for mini-programs and H5.                                                          |
 | [taro-react-oxc](/en/templates/taro-react-oxc)                     | Taro 4.2, React 18, NutUI React Taro, Tailwind CSS, Oxlint, and Oxfmt.                                                         |
 | [nextjs-vinext-eslint](/en/templates/nextjs-vinext-eslint)         | Next.js 16, React 19, Vinext, ESLint, and Ant Design.                                                                          |
 

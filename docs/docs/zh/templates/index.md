@@ -12,7 +12,7 @@
 | [vp-react](/templates/vp-react)                                 | React 19、Vite+、Ant Design、React Router、Tailwind CSS、Alova。                                         |
 | [vp-react-shadcn](/templates/vp-react-shadcn)                   | React 19、Vite+、shadcn、Radix UI、Tailwind CSS、Sonner、Zustand。                                       |
 | [vp-monorepo-react-nestjs](/templates/vp-monorepo-react-nestjs) | React 与 Vue 两套前端、NestJS / Fastify 后端、PostgreSQL、Redis、BullMQ、MinIO，以及共享代码和国际化包。 |
-| [taro-vue-eslint](/templates/taro-vue-eslint)                   | Taro 4.2、Vue 3.5、NutUI、UnoCSS、Alova，面向小程序和 H5。                                               |
+| [taro-vue-eslint](/templates/taro-vue-eslint)                   | Taro 4.3、Vue 3.5、NutUI、UnoCSS、Alova，面向小程序和 H5。                                               |
 | [taro-react-oxc](/templates/taro-react-oxc)                     | Taro 4.2、React 18、NutUI React Taro、Tailwind CSS、Oxlint、Oxfmt。                                      |
 | [nextjs-vinext-eslint](/templates/nextjs-vinext-eslint)         | Next.js 16、React 19、Vinext、ESLint、Ant Design。                                                       |
 

@@ -4,15 +4,16 @@
 
 ## 技术栈
 
-- Taro 4.2 与 Vue 3.5。
+- Taro 4.3 与 Vue 3.5。
 - NutUI Taro 与 NutUI 自动导入 resolver。
 - Alova 与 `@alova/adapter-taro`。
-- Pinia 3 与状态持久化。
+- Pinia 4 与基于 Taro Storage 的状态持久化。
+- 通用 JavaScript 工具函数使用 `es-toolkit`，按需命名导入，例如请求层的 `isPlainObject`。
 - TypeScript 6、ESLint、Sass、Webpack 5、UnoCSS 0.58 与 `unocss-preset-weapp`。
 
 ## 创建与启动
 
-环境要求见 [快速开始](/guide/start/quick-start)。
+此模板推荐 Node.js 24 LTS 和 pnpm，以保留小程序构建依赖的安装许可和补丁。通用环境配置见 [快速开始](/guide/start/quick-start)。
 
 ```bash
 pnpm create bubbles@latest my-app --template taro-vue-eslint

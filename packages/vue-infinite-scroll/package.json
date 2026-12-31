@@ -41,7 +41,7 @@
     "@antfu/eslint-config": "catalog:",
     "@types/node": "^26.6.12",
     "@unocss/eslint-plugin": "catalog:",
-    "@vitejs/plugin-vue": "~6.0.11",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/browser-playwright": "catalog:",
     "bumpp": "^12.3.0",
     "eslint": "catalog:",
@@ -52,8 +52,8 @@
     "vite-plus": "catalog:",
     "vitest": "catalog:",
     "vitest-browser-vue": "catalog:",
-    "vue": "^3.5.47",
-    "vue-tsc": "^3.4.1"
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.5"
   },
   "peerDependencies": {
     "vue": "^3.0.0"

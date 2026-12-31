@@ -1,9 +1,3 @@
-import {
-  deepMergeObject,
-  isPlainObject,
-  isReadableStream,
-  tryParseJsonString,
-} from './utils'
 import type {
   AlovaGlobalCacheAdapter,
   AlovaOptions,
@@ -12,9 +6,11 @@ import type {
   StatesExport,
   StatesHook,
 } from 'alova'
-import { createAlova } from 'alova'
 import type { FetchRequestInit } from 'alova/fetch'
+import { createAlova } from 'alova'
 import adapterFetch from 'alova/fetch'
+import { isPlainObject } from 'es-toolkit'
+import { deepMergeObject, isReadableStream, tryParseJsonString } from './utils'
 
 type MaybePromise<T> = T | Promise<T>
 type HeaderValue =
